@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    name: Unit tests (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      # Every package except kokoro: the tests use a stand-in voice, so torch and the
+      # voice model (several GB) are not needed here.
+      - name: Install Python packages
+        run: |
+          grep -v '^kokoro' requirements.txt > ci-requirements.txt
+          python -m pip install -r ci-requirements.txt numpy pytest==9.2.0
+      - name: Run the tests
+        run: python -m pytest -q
+        # The Remotion tests skip here (no npm ci); the render job checks the types.
+
+  render:
+    name: Remotion project type check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: render
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: render/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck

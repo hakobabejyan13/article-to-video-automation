@@ -1,0 +1,31 @@
+# Secrets: .env is local only (.env.example is committed)
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Silent render intermediates
+render/out/
+
+# Model caches and weights (Kokoro, spaCy, Hugging Face)
+.cache/
+models/
+hf_cache/
+*.pth
+*.onnx
+
+# Example articles, scenes, voice clips and videos: only the .gitkeep is committed
+/source/*
+!/source/.gitkeep
+/scenes/*
+!/scenes/.gitkeep
+/audio/*
+!/audio/.gitkeep
+/output/*
+!/output/.gitkeep

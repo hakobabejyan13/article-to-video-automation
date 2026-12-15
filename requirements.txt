@@ -1,0 +1,23 @@
+# Runtime packages. Install with:
+#   pip install -r requirements.txt
+# (for the tests: pip install -r requirements-dev.txt)
+# Versions pinned (2026-11-07) from the first working install on Windows
+# (Python 3.12.10). Tested with these packages that kokoro pulls in:
+# torch 2.15.0 (CPU), misaki 0.9.4, spacy 3.8.18, transformers 5.22.2,
+# espeakng-loader 0.2.4, huggingface_hub 2.4.0, numpy 2.5.4; spaCy model
+# en_core_web_sm 3.8.0 (misaki installs it on the first tts run).
+# On Linux, install torch first from https://download.pytorch.org/whl/cpu
+# (the Linux PyPI wheel pulls about 2 GB of GPU libraries).
+
+# TTS. Brings misaki[en], torch, transformers, huggingface-hub, numpy, loguru.
+kokoro==0.9.4
+# Write WAV files
+soundfile==0.14.0
+# config.yaml, lexicon.yaml, front matter
+PyYAML==6.0.3
+# Validate the scenes JSON
+jsonschema==4.26.0
+# Article text from a web page (ingest). Brings lxml, htmldate, courlan.
+trafilatura==2.4.0
+# Paid LLM fallback adapter (Haiku)
+anthropic==2.6.0
